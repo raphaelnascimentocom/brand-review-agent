@@ -5,8 +5,8 @@ An AI agent that checks every website change against the brand and design rules 
 [Em português](#em-português)
 
 <p>
-  <img src="example/before.png" width="49%" alt="Product page of a coffee bag, before the review">
-  <img src="example/after.png" width="49%" alt="The same page, after the review">
+  <img src="example/before.jpg" width="49%" alt="Product page of a table lamp, before the review">
+  <img src="example/after.jpg" width="49%" alt="The same page, after the review">
 </p>
 
 These two pages look almost the same. The one on the left breaks nine rules, and its order button does not even receive the click. The agent points to each problem, with the line of code and the fix. [Read its report](example/report.md).
@@ -43,6 +43,8 @@ The agent reads code and does not open the page. In the shop it was adapted from
 3. In Claude Code, ask: "Use the brand-reviewer agent on the files I changed."
 
 To measure it again, run `node eval.mjs 3` with Claude Code installed.
+
+The lamp photo is only here for the example. The MIT license covers the code and the text.
 
 ---
 

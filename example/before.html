@@ -3,44 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Espresso Blend | Farol</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bowlby+One&display=swap">
+  <title>Table lamp | Lavra</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
   <style>
     :root {
-      --paper: #f4efe6;
-      --card: #fffdf9;
-      --ink: #1d2a2f;
-      --signal: #b93a20;
-      --sea: #1f5c66;
-      --line: #1d2a2f33;
+      --page: #ffffff;
+      --ink: #17201c;
+      --soft: #5d6762;
+      --green: #234539;
+      --line: #d5dad7;
     }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--paper); color: var(--ink); font: 17px/1.5 "Atkinson Hyperlegible", sans-serif; }
-    .card { position: relative; display: grid; grid-template-columns: 260px 1fr; gap: 36px; width: min(680px, 88vw); padding: 32px; background: var(--card); border-radius: 20px; }
-    .card::after { content: ""; position: absolute; inset: -4px; }
-    .card img { width: 100%; }
-    .brand { margin: 0 0 18px; font: 26px/1 "Bowlby One", sans-serif; color: var(--sea); }
-    h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.15; text-wrap: balance; }
-    .tag { margin: 0 0 14px; font: 13px/1.3 "Bowlby One", sans-serif; color: var(--sea); }
-    .price { margin: 0 0 20px; font-size: 26px; font-weight: 700; color: #ba3b21; }
-    .buy { display: flex; align-items: center; gap: 14px; }
-    .amount { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--page); color: var(--ink); font: 400 17px/1.55 "Figtree", sans-serif; }
+    .shop { display: grid; grid-template-columns: 1fr 1fr; min-height: 700px; }
+    .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .info { display: flex; flex-direction: column; padding: 34px 56px 52px 64px; }
+    .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; }
+    .brand { font: 400 30px/1 "Marcellus", serif; }
+    .bar nav { display: flex; gap: 8px; }
+    .bar nav a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; color: var(--soft); text-decoration: none; }
+    .tag { width: fit-content; font: 400 16px/1.4 "Marcellus", serif; color: var(--green); }
+    h1 { margin: 10px 0 14px; font-size: 44px; font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
+    .about { max-width: 36ch; color: var(--soft); }
+    .price { width: fit-content; margin: 26px 0 28px; font-size: 28px; font-weight: 600; line-height: 1.2; color: #28493d; }
+    .buy { position: relative; display: flex; align-items: center; gap: 14px; width: fit-content; }
+    .buy::after { content: ""; position: absolute; inset: -10px; }
+    .amount { display: flex; align-items: center; height: 54px; padding: 0 5px; border: 1px solid var(--line); border-radius: 6px; }
     .amount button { width: 34px; height: 34px; border: 0; background: none; color: inherit; font: inherit; }
-    .amount output { min-width: 1.5ch; text-align: center; }
-    .order { padding: 13px 22px; border-radius: 12px; background: var(--ink); color: var(--card); font-weight: 700; text-decoration: none; transition: all .6s ease-in; }
-    .order:hover { background: var(--sea); }
-    .order:focus-visible, .amount button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+    .amount output { min-width: 2ch; text-align: center; }
+    .order { display: flex; align-items: center; height: 54px; padding: 0 28px; border-radius: 6px; background: var(--green); color: var(--page); font-weight: 600; text-decoration: none; transition: all .6s ease-in; }
+    .order:hover { background: var(--ink); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .order { transition: none; } }
-    @media (max-width: 620px) { .card { grid-template-columns: 1fr; } .card img { width: 170px; margin: auto; } }
+    @media (max-width: 860px) { .shop { grid-template-columns: 1fr; } .photo { height: 420px; } .info { gap: 0; padding: 28px 20px 40px; } .bar { margin-bottom: 48px; } }
   </style>
 </head>
 <body>
-  <main class="card">
-    <img src="bag.svg" alt="Blue coffee bag with a striped lighthouse">
-    <div>
-      <p class="brand">Farol</p>
-      <h1>Espresso Blend, 250 g</h1>
-      <p class="tag">Roasted this week</p>
-      <p class="price">R$ 42,00</p>
+  <main class="shop">
+    <img class="photo" src="lamp.jpg" alt="Table lamp with a white ribbed shade and a dark green base">
+    <div class="info">
+      <div class="bar">
+        <p class="brand">Lavra</p>
+        <nav><a href="#">Lamps</a><a href="#">Studio</a><a href="#">Contact</a></nav>
+      </div>
+      <p class="tag">Made to order</p>
+      <h1>Raiz table lamp</h1>
+      <p class="about">Ribbed shade and twisted base, printed in one piece each. 38 cm tall, E27 bulb.</p>
+      <p class="price">R$ 480,00</p>
       <div class="buy">
         <div class="amount">
           <button type="button" aria-label="One less">&minus;</button>

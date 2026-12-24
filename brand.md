@@ -1,10 +1,10 @@
-# Farol: brand and interface rules
+# Lavra: brand and interface rules
 
-Farol is a made-up coffee brand. Replace the rules with yours and keep the numbers: the agent reports by rule number.
+Lavra is a made-up lighting brand. Replace the rules with yours and keep the numbers: the agent reports by rule number.
 
 ## Brand
 
-1. `Bowlby One` is only for the brand name. Every other text uses `Atkinson Hyperlegible`.
+1. `Marcellus` is only for the brand name. Every other text uses `Figtree`.
 2. Colors come from the tokens in `:root`. No loose color value anywhere else.
 
 ## Measurement

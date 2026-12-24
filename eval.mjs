@@ -14,7 +14,7 @@ function room(page) {
   mkdirSync(join(folder, 'site'))
   cpSync('.claude/agents', join(folder, '.claude/agents'), { recursive: true })
   cpSync('brand.md', join(folder, 'brand.md'))
-  cpSync('example/bag.svg', join(folder, 'site/bag.svg'))
+  cpSync('example/lamp.jpg', join(folder, 'site/lamp.jpg'))
   cpSync(`example/${page}`, join(folder, 'site/page.html'))
   return folder
 }
@@ -38,7 +38,7 @@ function rulesToFix(report) {
 
 const results = await Promise.all(Object.entries(expected).map(async ([page, planted]) => {
   const reports = []
-  for (let i = 0; i < runs; i++) reports.push(await review(page))
+  reports.push(...await Promise.all(Array.from({ length: runs }, () => review(page))))
   const rows = reports.map((report) => {
     const reported = rulesToFix(report)
     return {
