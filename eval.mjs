@@ -14,7 +14,7 @@ function room(page) {
   mkdirSync(join(folder, 'site'))
   cpSync('.claude/agents', join(folder, '.claude/agents'), { recursive: true })
   cpSync('brand.md', join(folder, 'brand.md'))
-  cpSync('example/lamp.jpg', join(folder, 'site/lamp.jpg'))
+  for (const photo of ['lamp-off.webp', 'lamp-night.webp', 'lamp-on.webp']) cpSync(`example/${photo}`, join(folder, 'site', photo))
   cpSync(`example/${page}`, join(folder, 'site/page.html'))
   return folder
 }

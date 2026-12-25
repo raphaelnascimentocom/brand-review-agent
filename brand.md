@@ -4,8 +4,8 @@ Lavra is a made-up lighting brand. Replace the rules with yours and keep the num
 
 ## Brand
 
-1. `Marcellus` is only for the brand name. Every other text uses `Figtree`.
-2. Colors come from the tokens in `:root`. No loose color value anywhere else.
+1. `Belleza` is only for the brand name and the product name. Every other text uses `Figtree`.
+2. Colors come from the tokens in `:root`, pure or mixed with each other. No loose color value anywhere else.
 
 ## Measurement
 
@@ -25,5 +25,5 @@ Lavra is a made-up lighting brand. Replace the rules with yours and keep the num
 
 ## Motion
 
-10. Never `transition: all`. Interface motion lasts up to 300 ms.
+10. Never `transition: all`. Interface motion lasts up to 300 ms. The lamp turning on and off is the only exception.
 11. Pages with motion have a `prefers-reduced-motion` version.

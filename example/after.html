@@ -3,52 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Table lamp | Lavra</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+  <title>Raiz table lamp | Lavra</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Figtree:wght@400;500;600&display=swap">
   <style>
+    @property --dark { syntax: "<number>"; inherits: true; initial-value: 0; }
+    @property --lamp { syntax: "<number>"; inherits: true; initial-value: 0; }
+    @property --type { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
     :root {
-      --page: #ffffff;
-      --ink: #17201c;
-      --soft: #5d6762;
+      --sand: #dfc6aa;
       --green: #234539;
-      --line: #d5dad7;
+      --moss: #3f4b43;
+      --white: #ffffff;
+      --night: #10213c;
+      --mist: #cdd6e6;
+      --cream: #ffe9cf;
+      --glow: #ffdfb8;
+      --clear: transparent;
     }
     * { box-sizing: border-box; margin: 0; }
-    body { background: var(--page); color: var(--ink); font: 400 17px/1.55 "Figtree", sans-serif; }
-    .shop { display: grid; grid-template-columns: 1fr 1fr; min-height: 700px; }
-    .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .info { display: flex; flex-direction: column; padding: 34px 56px 52px 64px; }
-    .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; }
-    .brand { font: 400 30px/1 "Marcellus", serif; }
-    .bar nav { display: flex; gap: 8px; }
-    .bar nav a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; color: var(--soft); text-decoration: none; }
-    .tag { width: fit-content; font: 500 16px/1.4 "Figtree", sans-serif; color: var(--green); }
-    h1 { margin: 10px 0 14px; font-size: 44px; font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
-    .about { max-width: 36ch; color: var(--soft); }
-    .price { width: fit-content; margin: 26px 0 28px; font-size: 28px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--green); }
-    .buy { position: relative; display: flex; align-items: center; gap: 14px; width: fit-content; }
-    .amount { display: flex; align-items: center; height: 54px; padding: 0 5px; border: 1px solid var(--line); border-radius: 6px; }
+    /* --dark: the room. --lamp: the bulb. --type: text from day to night. */
+    .shop { --h: max(100vh, 700px); --s: max(900px, 70.6vw, var(--h) * 1.114); --x: calc(var(--s) * .478); --y: calc(var(--h) * .452 - var(--s) * .504); position: relative; overflow: hidden; height: var(--h); background: var(--sand); font: 400 16px/1.5 "Figtree", sans-serif; }
+    .shop { --strong: color-mix(in oklab, var(--green), var(--cream) var(--type)); --button: color-mix(in oklab, var(--green), var(--glow) var(--type)); color: color-mix(in oklab, var(--moss), var(--mist) var(--type)); }
+    .shop { transition: --dark .7s, --type .12s .27s, --lamp .75s .5s; }
+    .shop[data-light="on"] { --dark: 1; --type: 100%; --lamp: 1; }
+    .photo { position: absolute; top: var(--y); left: calc(var(--x) - var(--s) * .939); width: calc(var(--s) * 1.879); height: var(--s); max-width: none; }
+    .photo.night { opacity: var(--dark); }
+    .photo.lit { opacity: var(--lamp); }
+    .bar { position: absolute; inset: 28px 56px auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font: 400 32px/1 "Belleza", serif; color: var(--strong); }
+    .bar nav { display: flex; gap: 12px; margin-right: -10px; }
+    .bar nav a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; color: inherit; text-decoration: none; }
+    .light { position: absolute; left: 56px; bottom: 75px; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0; border: 0; background: none; color: var(--strong); font: 500 16px/1 "Figtree", sans-serif; }
+    .light i { width: 48px; height: 28px; padding: 6px; border: 2px solid var(--strong); border-radius: 99px; background: color-mix(in oklab, var(--clear), var(--glow) var(--type)); }
+    .light b { display: block; width: 12px; height: 12px; border-radius: 50%; background: color-mix(in oklab, var(--green), var(--night) var(--type)); transform: translateX(calc(var(--dark) * 20px)); }
+    .info { position: absolute; right: 56px; bottom: 75px; width: 378px; }
+    h1 { width: fit-content; font: 400 64px/1 "Belleza", serif; letter-spacing: -.012em; white-space: nowrap; color: color-mix(in oklab, var(--green), var(--clear) var(--type)); background: radial-gradient(circle at -256px -77px, var(--white), var(--glow) 306px, var(--mist) 684px); background-clip: text; -webkit-background-clip: text; }
+    .about { max-width: 36ch; margin: 16px 0 28px; text-wrap: pretty; }
+    .line { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .price { font-size: 28px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--strong); }
+    .tag { font: 500 15px/1.4 "Figtree", sans-serif; }
+    .buy { position: relative; display: flex; gap: 12px; }
+    .amount { display: flex; align-items: center; height: 54px; padding: 0 5px; border: 1.5px solid color-mix(in oklab, var(--strong), var(--clear) 60%); border-radius: 99px; color: var(--strong); }
     .amount button { width: 44px; height: 44px; border: 0; background: none; color: inherit; font: inherit; }
     .amount output { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
-    .order { display: flex; align-items: center; height: 54px; padding: 0 28px; border-radius: 6px; background: var(--green); color: var(--page); font-weight: 600; text-decoration: none; transition: background-color .2s ease-out; }
-    @media (hover: hover) { .order:hover { background: var(--ink); } }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .order { transition: none; } }
-    @media (max-width: 860px) { .shop { grid-template-columns: 1fr; } .photo { height: 420px; } .info { gap: 0; padding: 28px 20px 40px; } .bar { margin-bottom: 48px; } }
+    .order { flex: 1; display: grid; place-items: center; height: 54px; border-radius: 99px; background: var(--button); color: color-mix(in oklab, var(--white), var(--night) var(--type)); font-weight: 600; text-decoration: none; transition: background-color .2s ease-out; }
+    @media (hover: hover) { .order:hover { background: color-mix(in oklab, var(--button), var(--night) 20%); } }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--strong); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .shop, .order { transition: none; } }
+    @media (max-width: 860px), (orientation: portrait) {
+      .shop { --h: max(100vh, 760px); --s: 640px; --x: 50vw; --y: -52px; background: color-mix(in oklab, var(--sand), var(--night) var(--type)); }
+      .photo { mask-image: linear-gradient(var(--white) 83%, var(--clear) 99%); }
+      .bar { inset: 18px 24px auto; }
+      .light { left: auto; right: 24px; bottom: 312px; }
+      .info { left: 24px; right: 24px; bottom: 26px; width: auto; }
+      h1 { font-size: 54px; }
+    }
   </style>
 </head>
 <body>
   <main class="shop">
-    <img class="photo" src="lamp.jpg" width="1120" height="1399" alt="Table lamp with a white ribbed shade and a dark green base">
+    <img class="photo" src="lamp-off.webp" width="2400" height="1278" alt="Table lamp with a white ribbed shade and a dark green twisted base">
+    <img class="photo night" src="lamp-night.webp" width="2400" height="1278" alt="">
+    <img class="photo lit" src="lamp-on.webp" width="2400" height="1278" alt="">
+    <div class="bar">
+      <p class="brand">Lavra</p>
+      <nav><a href="#">Lamps</a><a href="#">Studio</a><a href="#">Contact</a></nav>
+    </div>
+    <button class="light" type="button" role="switch" aria-checked="false"><i><b></b></i>Light</button>
     <div class="info">
-      <div class="bar">
-        <p class="brand">Lavra</p>
-        <nav><a href="#">Lamps</a><a href="#">Studio</a><a href="#">Contact</a></nav>
-      </div>
-      <p class="tag">Made to order</p>
       <h1>Raiz table lamp</h1>
       <p class="about">Ribbed shade and twisted base, printed in one piece each. 38 cm tall, E27 bulb.</p>
-      <p class="price">R$ 480,00</p>
+      <div class="line">
+        <p class="price">R$ 480,00</p>
+        <p class="tag">Made to order</p>
+      </div>
       <div class="buy">
         <div class="amount">
           <button type="button" aria-label="One less">&minus;</button>
@@ -59,5 +87,13 @@
       </div>
     </div>
   </main>
+  <script>
+    const shop = document.querySelector('.shop'), light = document.querySelector('.light')
+    light.addEventListener('click', () => {
+      const on = shop.dataset.light !== 'on'
+      shop.dataset.light = on ? 'on' : 'off'
+      light.setAttribute('aria-checked', on)
+    })
+  </script>
 </body>
 </html>

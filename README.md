@@ -23,7 +23,7 @@ In a creative team, the same remarks come back with every new page: the wrong fo
 
 ## Result
 
-Measured on December 24, 2026, with three runs per page:
+Measured on December 25, 2026, with three runs per page:
 
 | Page | Planted problems | Found | False alarms |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ The agent reads code and does not open the page. In the shop it was adapted from
 
 To measure it again, run `node eval.mjs 3` with Claude Code installed.
 
-The lamp photo is only here for the example. The MIT license covers the code and the text.
+The lamp photos are only here for the example. The MIT license covers the code and the text.
 
 ---
 
@@ -58,6 +58,6 @@ As duas páginas acima parecem iguais. A da esquerda quebra nove regras, e o bot
 
 **Como funciona.** O `brand.md` guarda as regras em linguagem comum, e quem lidera a criação edita esse arquivo sem mexer em código. O agente só lê e aponta. Quem decide é uma pessoa.
 
-**Resultado.** Em 24/12/2026, com três rodadas por página, ele achou os nove problemas em todas e não inventou nenhum na página corrigida. É um teste pequeno, com uma página e problemas escolhidos à mão.
+**Resultado.** Em 25/12/2026, com três rodadas por página, ele achou os nove problemas em todas e não inventou nenhum na página corrigida. É um teste pequeno, com uma página e problemas escolhidos à mão.
 
 **O que ele não vê.** O agente lê o código e não abre a página. Na loja de onde ele veio, uma camada invisível já cobriu os botões de pedido por cerca de uma hora, e a revisão tinha deixado passar. Daí nasceram a regra 9 e um teste que clica nos botões a cada publicação.
